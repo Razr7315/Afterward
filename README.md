@@ -17,6 +17,7 @@ This is a hobby project and is still pretty early.
 - Use a global keyboard shortcut to save clips
 - Optionally hide a window in the recording when it isn't in focus
 - Save clips locally as H.264 MP4 files
+- Trim and crop the last saved clip in a lightweight native editor
 
 Clips are saved to `~/Movies/Afterward`.
 
