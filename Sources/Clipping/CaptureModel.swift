@@ -76,6 +76,7 @@ final class CaptureModel: ObservableObject {
 
     private let recorder = ScreenRecorder()
     private let hotKeyManager = GlobalHotKeyManager()
+    private var clipEditorWindow: ClipEditorWindowController?
     private var hasLoaded = false
 
     init() {
@@ -181,6 +182,23 @@ final class CaptureModel: ObservableObject {
     func revealLastClip() {
         guard let lastClip else { return }
         NSWorkspace.shared.activateFileViewerSelecting([lastClip])
+    }
+
+    func editLastClip() {
+        guard let lastClip else { return }
+        if let clipEditorWindow {
+            clipEditorWindow.showWindow(nil)
+            clipEditorWindow.window?.makeKeyAndOrderFront(nil)
+            return
+        }
+        let controller = ClipEditorWindowController(url: lastClip) { [weak self] output in
+            self?.lastClip = output
+            self?.status = "Saved edited clip \(output.lastPathComponent). Buffering continues."
+        }
+        clipEditorWindow = controller
+        controller.onClose = { [weak self] in self?.clipEditorWindow = nil }
+        controller.showWindow(nil)
+        NSApplication.shared.activate(ignoringOtherApps: true)
     }
 
     func quit() async {

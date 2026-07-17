@@ -122,7 +122,12 @@ struct CaptureView: View {
             }
 
             Text(model.status).font(.caption).foregroundColor(.secondary)
-            if model.lastClip != nil { Button("Show last clip in Finder") { model.revealLastClip() } }
+            if model.lastClip != nil {
+                HStack {
+                    Button("Edit last clip") { model.editLastClip() }
+                    Button("Show in Finder") { model.revealLastClip() }
+                }
+            }
             Divider()
             Button("Quit Afterward") { Task { await model.quit() } }
         }
