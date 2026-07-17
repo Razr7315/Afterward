@@ -1,0 +1,5 @@
+- Region capture
+- Fully custom keyboard shortcuts
+- Intel support
+- A proper app icon
+- Signing and notarization

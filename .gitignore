@@ -1,0 +1,15 @@
+# Swift Package Manager
+.build/
+
+# Build outputs
+dist/
+
+# Xcode/macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Compiled app bundles & archives
+*.app
+*.zip
